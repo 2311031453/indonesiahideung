@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Indonesia Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Reset Indonesia Generator</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+                <img src="assets/dark.svg" alt="Dark mode" class="theme-icon">
+            </button>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="upload-area">
+                    <img src="assets/upload.svg" alt="Upload icon" class="upload-icon">
+                    <p>Klik atau seret foto ke sini</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+            </div>
+
+            <div class="controls-section" id="controls-section" style="display: none;">
+                <div class="preset-colors">
+                    <h3>Pilih Kombinasi Warna</h3>
+                    <div class="color-options">
+                        <button class="color-option active" data-colors="bravePink-heroGreen">
+                            <span class="color-swatch" style="background-color: #FF3E82;"></span>
+                            <span class="color-swatch" style="background-color: #00D26A;"></span>
+                            <span>Brave Pink & Hero Green</span>
+                        </button>
+                        <button class="color-option" data-colors="resistanceBlue-bravePink">
+                            <span class="color-swatch" style="background-color: #2D5BFF;"></span>
+                            <span class="color-swatch" style="background-color: #FF3E82;"></span>
+                            <span>Resistance Blue & Brave Pink</span>
+                        </button>
+                        <button class="color-option" data-colors="heroGreen-resistanceBlue">
+                            <span class="color-swatch" style="background-color: #00D26A;"></span>
+                            <span class="color-swatch" style="background-color: #2D5BFF;"></span>
+                            <span>Hero Green & Resistance Blue</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="additional-controls">
+                    <div class="control-group">
+                        <label for="grain-slider">
+                            <img src="assets/convert.svg" alt="Grain icon" class="control-icon">
+                            Grain Effect
+                        </label>
+                        <input type="range" id="grain-slider" min="0" max="100" value="0">
+                        <span id="grain-value">0%</span>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="invert-btn" class="control-btn">
+                            <img src="assets/invert.svg" alt="Invert icon" class="control-icon">
+                            Invert Colors
+                        </button>
+                    </div>
+
+                    <div class="control-group">
+                        <button id="convert-btn" class="control-btn">
+                            <img src="assets/convert.svg" alt="Convert icon" class="control-icon">
+                            Apply Effect
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section" id="preview-section" style="display: none;">
+                <h3>Preview</h3>
+                <div class="preview-container">
+                    <div class="preview-box">
+                        <h4>Before</h4>
+                        <img id="original-img" alt="Original image">
+                    </div>
+                    <div class="preview-box">
+                        <h4>After</h4>
+                        <canvas id="preview-canvas"></canvas>
+                    </div>
+                </div>
+                
+                <button id="download-btn" class="download-btn">
+                    <img src="assets/download.svg" alt="Download icon">
+                    Download Hasil
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
